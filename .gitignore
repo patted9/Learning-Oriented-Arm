@@ -1,0 +1,6 @@
+# Compiled executables
+*.exe
+
+# Microsoft Word documents
+*.doc
+*.docx
