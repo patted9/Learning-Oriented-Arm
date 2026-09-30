@@ -1,25 +1,26 @@
 # Capstone-Audio-Engineering-Component
-Herro, this is a baka-jayla's project for capstoneala. Enjoy
 
-HOW TO RUN:
+## Overview
+The **Capstone-Audio-Engineering-Component** is a dedicated C/C++ digital signal processing (DSP) subsystem developed for real-time audio analysis and spectral processing. Designed as part of an engineering capstone project, this component provides lightweight, low-latency algorithms—including Discrete Fourier Transform (DFT) and Cooley-Tukey Fast Fourier Transform (FFT) implementations—for analyzing complex audio signals, generating spectral data, and benchmarking performance against varying audio frame sizes.
 
+---
 
-RUN TEST USING SINEWAVES:
-# 1. Compile C code
-gcc .\test\sinewaves_test.c .\test\dft.c -I.\test -o sinewavetest -lm
+## Repository Structure
 
-# 2. Run C executable (reads results/loa_release.wav -> exports results/spectrogram_data.csv)
-.\sinewavetest.exe
-
-# 3. Plot voice spectrogram results
-python .\data\plot_results.py
-
-RUN TEST USING SAMPLE AUDIO:
-# 1. Compile C code
-gcc .\test\sample_test.c .\test\dft.c -I.\test -o sampletest
-
-# 2. Run C executable (reads results/loa_release.wav -> exports results/spectrogram_data.csv)
-.\sampletest.exe
-
-# 3. Plot voice spectrogram results
-python .\data\plot_results.py
+```text
+├── bench/
+│   ├── test_bench.cpp        # C++ benchmark timing harness (using std::chrono)
+│   └── run_bench.exe         # Compiled benchmarking executable
+├── data/
+│   └── plot_results.py       # Python script for generating spectrograms and plots
+├── include/
+│   ├── dft.h                 # Header file for DFT implementation
+│   └── fft.h                 # Header file for FFT implementation
+├── results/
+│   ├── loa_release.wav       # Input test audio file
+│   └── spectrogram_data.csv  # Exported spectral data for visualization
+└── test/
+    ├── dft.c                 # O(N^2) Discrete Fourier Transform implementation
+    ├── fft.c                 # O(N log N) Fast Fourier Transform implementation
+    ├── sample_test.c         # Audio sample processing test harness
+    └── sinewaves_test.c       # Synthetic sine wave generator test harness
