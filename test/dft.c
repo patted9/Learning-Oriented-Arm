@@ -1,4 +1,4 @@
-#include "dft.h"
+#include "../include/dft.h"
 #include <math.h>
 
 #ifndef M_PI
