@@ -1,18 +1,22 @@
 #ifndef DFT_H
 #define DFT_H
 
-// Reusable structure for handling complex numbers
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef COMPLEX_TYPEDEF
+#define COMPLEX_TYPEDEF
 typedef struct {
     float real;
     float imag;
 } Complex;
+#endif
 
-/**
- * Computes the Discrete Fourier Transform (DFT) for a real input array.
- * @param input  Pointer to the array of real time-domain samples
- * @param output Pointer to the array of Complex structures to store results
- * @param N      The number of samples (size of both input and output arrays)
- */
 void compute_dft(const float *input, Complex *output, int N);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // DFT_H

@@ -4,3 +4,6 @@
 # Microsoft Word documents
 *.doc
 *.docx
+
+# Benchmarking and profiling outputs
+/build/
