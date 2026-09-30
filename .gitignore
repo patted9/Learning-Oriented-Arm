@@ -1,9 +1,25 @@
 # Compiled executables
 *.exe
+*.out
+*.app
 
-# Microsoft Word documents
+# Build directories
+/build/
+build/
+bin/
+
+# Generated test output files & data
+*.csv
+*.png
+results/*.csv
+results/*.png
+
+# Microsoft Word & Office documents
 *.doc
 *.docx
+~$*.doc
+~$*.docx
 
-# Benchmarking and profiling outputs
-/build/
+# IDE / Editor configuration folders
+.vscode/
+.idea/
