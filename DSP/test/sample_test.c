@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "../include/dft.h"
+#include "../include/fft.h"
 
 #define SAMPLE_RATE 16000
 #define FRAME_SIZE 512
@@ -120,10 +121,16 @@ int main() {
         int offset = f * HOP_SIZE;
 
         for (int i = 0; i < FRAME_SIZE; i++) {
-            frame_input[i] = audio_pcm[offset + i] * hann_window[i];
-        }
 
-        compute_dft(frame_input, spectrum_output, FRAME_SIZE);
+            frame_input[i] = audio_pcm[offset + i] * hann_window[i];
+
+            // Separate spectrum into complex for compute_fft()
+            spectrum_output[i].real = frame_input[i];
+            spectrum_output[i].imag = 0.0f;
+        }
+        
+        // spectrum_output var get overwritten from signal input to spectrum output
+        compute_fft(spectrum_output, FRAME_SIZE);
 
         for (int k = 0; k < FRAME_SIZE / 2; k++) {
             float magnitude = sqrtf(spectrum_output[k].real * spectrum_output[k].real + 
@@ -132,6 +139,7 @@ int main() {
             if (k < (FRAME_SIZE / 2) - 1) fprintf(csv_fp, ",");
         }
         fprintf(csv_fp, "\n");
+
     }
 
     fclose(csv_fp);
