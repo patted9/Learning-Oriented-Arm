@@ -109,9 +109,9 @@ int main() {
     float frame_input[FRAME_SIZE];
     Complex spectrum_output[FRAME_SIZE];
 
-    FILE *csv_fp = fopen("results/spectrogram_data.csv", "w");
+    FILE *csv_fp = fopen("data/spectrogram_data.csv", "w");
     if (csv_fp == NULL) {
-        printf("Error creating 'results/spectrogram_data.csv'!\n");
+        printf("Error creating 'data/spectrogram_data.csv'!\n");
         free(audio_pcm);
         return 1;
     }
