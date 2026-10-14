@@ -61,8 +61,8 @@ all: main-build
 main-build: mic_test_h7.elf secondary-outputs
 
 # Tool invocations
-mic_test_h7.elf mic_test_h7.map: $(OBJS) $(USER_OBJS) C:\Users\deyon\OneDrive\ -\ McMaster\ University\4OI6\ AB\ -\ Engineering\ Design\mic_test_h7\STM32H723ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "mic_test_h7.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\mic_test_h7\STM32H723ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mic_test_h7.map" -Wl,--gc-sections -static -LC:/ST/STM32CubeIDE_2.2.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/arm-none-eabi/lib/thumb/v7e-m+fp/hard --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+mic_test_h7.elf mic_test_h7.map: $(OBJS) $(USER_OBJS) C:\Users\deyon\OneDrive\ -\ McMaster\ University\4OI6\ AB\ -\ Engineering\ Design\Learning-Oriented-Arm\DSP\test\mic_test_h7\STM32H723ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "mic_test_h7.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\mic_test_h7\STM32H723ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="mic_test_h7.map" -Wl,--gc-sections -static -LC:/ST/STM32CubeIDE_2.2.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/arm-none-eabi/lib/thumb/v7e-m+fp/hard --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

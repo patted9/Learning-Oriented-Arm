@@ -6,12 +6,12 @@ Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.o: \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h \
  ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h \
  ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/core_cm7.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_version.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_gcc.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/mpu_armv7.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cachel1_armv7.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/core_cm7.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_version.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_gcc.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/mpu_armv7.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cachel1_armv7.h \
  ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h \
@@ -39,12 +39,12 @@ Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cortex.o: \
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h:
 ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h:
 ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h723xx.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/core_cm7.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_version.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cmsis_gcc.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/mpu_armv7.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/mic_test_h7/Drivers/CMSIS/Include/cachel1_armv7.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/core_cm7.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_version.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_gcc.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/mpu_armv7.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cachel1_armv7.h:
 ../Drivers/CMSIS/Device/ST/STM32H7xx/Include/system_stm32h7xx.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h:
