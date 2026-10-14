@@ -11,8 +11,16 @@ bin/
 # Generated test output files & data
 *.csv
 *.png
-results/*.csv
-results/*.png
+data/*.csv
+data/*.png
+
+# Microphone Test output files
+Debug/
+Release/
+*.elf
+*.map
+*.o
+*.su
 
 # Microsoft Word & Office documents
 *.doc
