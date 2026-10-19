@@ -176,15 +176,7 @@
 		<project id="mic_test_h7.null.906620612" name="mic_test_h7"/>
 	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
-	<storageModule moduleId="scannerConfiguration">
-		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.414231813;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.414231813.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1916832859;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1929687516">
-			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1641694863;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1641694863.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.578707968;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1654377048">
-			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
 	<storageModule moduleId="refreshScope"/>
+	<storageModule moduleId="scannerConfiguration"/>
 </cproject>
