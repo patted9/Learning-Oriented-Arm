@@ -23,25 +23,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
   9 .ARM.attributes 0000002e  00000000  00000000  00023024  2**0
                   CONTENTS, READONLY
- 10 .debug_info   00019999  00000000  00000000  00023052  2**0
+ 10 .debug_info   000199c7  00000000  00000000  00023052  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 11 .debug_abbrev 000035d9  00000000  00000000  0003c9eb  2**0
+ 11 .debug_abbrev 000035f4  00000000  00000000  0003ca19  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 12 .debug_aranges 00000fb0  00000000  00000000  0003ffc8  2**3
+ 12 .debug_aranges 00000fb8  00000000  00000000  00040010  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_rnglists 00000bc7  00000000  00000000  00040f78  2**0
+ 13 .debug_rnglists 00000bcd  00000000  00000000  00040fc8  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_macro  0003508c  00000000  00000000  00041b3f  2**0
+ 14 .debug_macro  0003508c  00000000  00000000  00041b95  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_line   0001cac1  00000000  00000000  00076bcb  2**0
+ 15 .debug_line   0001cadc  00000000  00000000  00076c21  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_str    001476c5  00000000  00000000  0009368c  2**0
+ 16 .debug_str    001476d7  00000000  00000000  000936fd  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .comment      00000043  00000000  00000000  001dad51  2**0
+ 17 .comment      00000043  00000000  00000000  001dadd4  2**0
                   CONTENTS, READONLY
- 18 .debug_frame  00003ae4  00000000  00000000  001dad94  2**2
+ 18 .debug_frame  00003b08  00000000  00000000  001dae18  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_line_str 000000a4  00000000  00000000  001de878  2**0
+ 19 .debug_line_str 000000a4  00000000  00000000  001de920  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -5964,8 +5964,9 @@ void SystemClock_Config(void)
  80036b8:	58024800 	.word	0x58024800
 
 080036bc <HAL_SAI_RxHalfCpltCallback>:
-
-/* USER CODE BEGIN 4 */
+        Speaker_Test_Play();
+    }
+}
 
 // Called when the first half of rxBuf (0 to 1023) is ready
 void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai) {

@@ -76,7 +76,7 @@ uint8_t syncFooter[2] = {0xCC, 0xDD};
 void SystemClock_Config(void);
 static void MPU_Config(void);
 /* USER CODE BEGIN PFP */
-
+void Speaker_Test_Play(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -262,6 +262,13 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+// This callback automatically fires whenever the blue user button (PC13) is pressed
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+    if (GPIO_Pin == GPIO_PIN_13) { // PC13 is the blue user button on Nucleo-H723ZG
+        Speaker_Test_Play();
+    }
+}
 
 // Called when the first half of rxBuf (0 to 1023) is ready
 void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai) {
