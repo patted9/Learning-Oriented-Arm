@@ -17,7 +17,7 @@ typedef struct {
 } RIFFHeader;
 
 int main() {
-    const char *wav_filepath = "reference/loa_release.wav";
+    const char *wav_filepath = "reference/loa_release_chehan.wav";
     FILE *wav_file = fopen(wav_filepath, "rb");
 
     if (wav_file == NULL) {

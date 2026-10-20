@@ -91,12 +91,9 @@ void compute_mfcc(Complex *spectrum, int frame_size, int sample_rate) {
     // 4. Take discrete-cosine transform
     float *coefficients = malloc(sizeof(float)*NUM_MEL_BINS);
     compute_1D_dct(coefficients, mel_triang_log_pwr, NUM_MEL_BINS);
-    free(mel_triang_log_pwr);
 
-    printf("Coefficients:\n");
-    for(int j=0; j<NUM_MEL_BINS; j++) {
-        printf("%f, ", coefficients[j]);
-    }
-    printf("\n");
+    // Coefficients var now contains MFCCs
+
+    free(mel_triang_log_pwr);
     free(coefficients);
 }
