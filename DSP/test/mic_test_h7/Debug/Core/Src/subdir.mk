@@ -19,6 +19,7 @@ C_SRCS += \
 ../Core/Src/gpio.c \
 ../Core/Src/main.c \
 ../Core/Src/sai.c \
+../Core/Src/speaker_test.c \
 ../Core/Src/stm32h7xx_hal_msp.c \
 ../Core/Src/stm32h7xx_it.c \
 ../Core/Src/syscalls.c \
@@ -41,6 +42,7 @@ OBJS += \
 ./Core/Src/gpio.o \
 ./Core/Src/main.o \
 ./Core/Src/sai.o \
+./Core/Src/speaker_test.o \
 ./Core/Src/stm32h7xx_hal_msp.o \
 ./Core/Src/stm32h7xx_it.o \
 ./Core/Src/syscalls.o \
@@ -63,6 +65,7 @@ C_DEPS += \
 ./Core/Src/gpio.d \
 ./Core/Src/main.d \
 ./Core/Src/sai.d \
+./Core/Src/speaker_test.d \
 ./Core/Src/stm32h7xx_hal_msp.d \
 ./Core/Src/stm32h7xx_it.d \
 ./Core/Src/syscalls.d \
@@ -78,7 +81,7 @@ Core/Src/%.o Core/Src/%.su Core/Src/%.cyclo: ../Core/Src/%.c Core/Src/subdir.mk
 clean: clean-Core-2f-Src
 
 clean-Core-2f-Src:
-	-$(RM) ./Core/Src/arm_bitreversal2.cyclo ./Core/Src/arm_bitreversal2.d ./Core/Src/arm_bitreversal2.o ./Core/Src/arm_bitreversal2.su ./Core/Src/arm_cfft_f32.cyclo ./Core/Src/arm_cfft_f32.d ./Core/Src/arm_cfft_f32.o ./Core/Src/arm_cfft_f32.su ./Core/Src/arm_cfft_init_f32.cyclo ./Core/Src/arm_cfft_init_f32.d ./Core/Src/arm_cfft_init_f32.o ./Core/Src/arm_cfft_init_f32.su ./Core/Src/arm_cfft_radix8_f32.cyclo ./Core/Src/arm_cfft_radix8_f32.d ./Core/Src/arm_cfft_radix8_f32.o ./Core/Src/arm_cfft_radix8_f32.su ./Core/Src/arm_cmplx_mag_f32.cyclo ./Core/Src/arm_cmplx_mag_f32.d ./Core/Src/arm_cmplx_mag_f32.o ./Core/Src/arm_cmplx_mag_f32.su ./Core/Src/arm_common_tables.cyclo ./Core/Src/arm_common_tables.d ./Core/Src/arm_common_tables.o ./Core/Src/arm_common_tables.su ./Core/Src/arm_const_structs.cyclo ./Core/Src/arm_const_structs.d ./Core/Src/arm_const_structs.o ./Core/Src/arm_const_structs.su ./Core/Src/arm_rfft_fast_f32.cyclo ./Core/Src/arm_rfft_fast_f32.d ./Core/Src/arm_rfft_fast_f32.o ./Core/Src/arm_rfft_fast_f32.su ./Core/Src/arm_rfft_fast_init_f32.cyclo ./Core/Src/arm_rfft_fast_init_f32.d ./Core/Src/arm_rfft_fast_init_f32.o ./Core/Src/arm_rfft_fast_init_f32.su ./Core/Src/dma.cyclo ./Core/Src/dma.d ./Core/Src/dma.o ./Core/Src/dma.su ./Core/Src/dsp_functions.cyclo ./Core/Src/dsp_functions.d ./Core/Src/dsp_functions.o ./Core/Src/dsp_functions.su ./Core/Src/gpio.cyclo ./Core/Src/gpio.d ./Core/Src/gpio.o ./Core/Src/gpio.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/sai.cyclo ./Core/Src/sai.d ./Core/Src/sai.o ./Core/Src/sai.su ./Core/Src/stm32h7xx_hal_msp.cyclo ./Core/Src/stm32h7xx_hal_msp.d ./Core/Src/stm32h7xx_hal_msp.o ./Core/Src/stm32h7xx_hal_msp.su ./Core/Src/stm32h7xx_it.cyclo ./Core/Src/stm32h7xx_it.d ./Core/Src/stm32h7xx_it.o ./Core/Src/stm32h7xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32h7xx.cyclo ./Core/Src/system_stm32h7xx.d ./Core/Src/system_stm32h7xx.o ./Core/Src/system_stm32h7xx.su ./Core/Src/usart.cyclo ./Core/Src/usart.d ./Core/Src/usart.o ./Core/Src/usart.su
+	-$(RM) ./Core/Src/arm_bitreversal2.cyclo ./Core/Src/arm_bitreversal2.d ./Core/Src/arm_bitreversal2.o ./Core/Src/arm_bitreversal2.su ./Core/Src/arm_cfft_f32.cyclo ./Core/Src/arm_cfft_f32.d ./Core/Src/arm_cfft_f32.o ./Core/Src/arm_cfft_f32.su ./Core/Src/arm_cfft_init_f32.cyclo ./Core/Src/arm_cfft_init_f32.d ./Core/Src/arm_cfft_init_f32.o ./Core/Src/arm_cfft_init_f32.su ./Core/Src/arm_cfft_radix8_f32.cyclo ./Core/Src/arm_cfft_radix8_f32.d ./Core/Src/arm_cfft_radix8_f32.o ./Core/Src/arm_cfft_radix8_f32.su ./Core/Src/arm_cmplx_mag_f32.cyclo ./Core/Src/arm_cmplx_mag_f32.d ./Core/Src/arm_cmplx_mag_f32.o ./Core/Src/arm_cmplx_mag_f32.su ./Core/Src/arm_common_tables.cyclo ./Core/Src/arm_common_tables.d ./Core/Src/arm_common_tables.o ./Core/Src/arm_common_tables.su ./Core/Src/arm_const_structs.cyclo ./Core/Src/arm_const_structs.d ./Core/Src/arm_const_structs.o ./Core/Src/arm_const_structs.su ./Core/Src/arm_rfft_fast_f32.cyclo ./Core/Src/arm_rfft_fast_f32.d ./Core/Src/arm_rfft_fast_f32.o ./Core/Src/arm_rfft_fast_f32.su ./Core/Src/arm_rfft_fast_init_f32.cyclo ./Core/Src/arm_rfft_fast_init_f32.d ./Core/Src/arm_rfft_fast_init_f32.o ./Core/Src/arm_rfft_fast_init_f32.su ./Core/Src/dma.cyclo ./Core/Src/dma.d ./Core/Src/dma.o ./Core/Src/dma.su ./Core/Src/dsp_functions.cyclo ./Core/Src/dsp_functions.d ./Core/Src/dsp_functions.o ./Core/Src/dsp_functions.su ./Core/Src/gpio.cyclo ./Core/Src/gpio.d ./Core/Src/gpio.o ./Core/Src/gpio.su ./Core/Src/main.cyclo ./Core/Src/main.d ./Core/Src/main.o ./Core/Src/main.su ./Core/Src/sai.cyclo ./Core/Src/sai.d ./Core/Src/sai.o ./Core/Src/sai.su ./Core/Src/speaker_test.cyclo ./Core/Src/speaker_test.d ./Core/Src/speaker_test.o ./Core/Src/speaker_test.su ./Core/Src/stm32h7xx_hal_msp.cyclo ./Core/Src/stm32h7xx_hal_msp.d ./Core/Src/stm32h7xx_hal_msp.o ./Core/Src/stm32h7xx_hal_msp.su ./Core/Src/stm32h7xx_it.cyclo ./Core/Src/stm32h7xx_it.d ./Core/Src/stm32h7xx_it.o ./Core/Src/stm32h7xx_it.su ./Core/Src/syscalls.cyclo ./Core/Src/syscalls.d ./Core/Src/syscalls.o ./Core/Src/syscalls.su ./Core/Src/sysmem.cyclo ./Core/Src/sysmem.d ./Core/Src/sysmem.o ./Core/Src/sysmem.su ./Core/Src/system_stm32h7xx.cyclo ./Core/Src/system_stm32h7xx.d ./Core/Src/system_stm32h7xx.o ./Core/Src/system_stm32h7xx.su ./Core/Src/usart.cyclo ./Core/Src/usart.d ./Core/Src/usart.o ./Core/Src/usart.su
 
 .PHONY: clean-Core-2f-Src
 
