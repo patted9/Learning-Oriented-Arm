@@ -119,7 +119,6 @@ int main(void)
   MX_DMA_Init();
   MX_SAI1_Init();
   MX_USART3_UART_Init();
-  BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
   /* USER CODE BEGIN 2 */
 
   // Initialize the 1024-point Real FFT structure

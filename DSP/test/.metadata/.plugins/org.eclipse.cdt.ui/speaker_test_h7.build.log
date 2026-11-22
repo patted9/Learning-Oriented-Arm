@@ -1,0 +1,10 @@
+00:16:49 **** Incremental Build of configuration Debug for project speaker_test_h7 ****
+make -j8 all 
+arm-none-eabi-size  speaker_test_h7.elf 
+   text	   data	    bss	    dec	    hex	filename
+  46152	     28	  39620	  85800	  14f28	speaker_test_h7.elf
+Finished building: default.size.stdout
+ 
+
+00:16:49 Build Finished. 0 errors, 0 warnings. (took 456ms)
+

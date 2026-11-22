@@ -254,7 +254,6 @@ void USART3_IRQHandler(void)
 
   /* USER CODE END USART3_IRQn 0 */
   HAL_UART_IRQHandler(&huart3);
-
   /* USER CODE BEGIN USART3_IRQn 1 */
 
   /* USER CODE END USART3_IRQn 1 */
@@ -268,7 +267,7 @@ void EXTI15_10_IRQHandler(void)
   /* USER CODE BEGIN EXTI15_10_IRQn 0 */
 
   /* USER CODE END EXTI15_10_IRQn 0 */
-  // HAL_EXTI_IRQHandler(&H_EXTI_13);
+  // BSP_PB_IRQHandler(BUTTON_USER);
 
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13);
   
