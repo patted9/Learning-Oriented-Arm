@@ -51,10 +51,16 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-#define SAMPLE_RATE (187500.0f / 11.0f)
-#define TONE_FREQ   440.0f
-#define TABLE_SIZE  9375U
-int16_t sineWaveBuf[TABLE_SIZE * 2U];
+// #define SAMPLE_RATE (187500.0f / 11.0f)
+// #define TONE_FREQ   440.0f
+// #define TABLE_SIZE  9375U
+// int16_t sineWaveBuf[TABLE_SIZE * 2U];
+
+// static volatile uint8_t toneStartRequested = 0U;
+// static volatile uint8_t tonePlaying = 0U;
+// static uint32_t toneStartAt = 0U;
+
+static volatile uint8_t audioStartRequested = 0U;
 
 /* USER CODE END PV */
 
@@ -62,6 +68,9 @@ int16_t sineWaveBuf[TABLE_SIZE * 2U];
 void SystemClock_Config(void);
 static void MPU_Config(void);
 /* USER CODE BEGIN PFP */
+void Speaker_Test_Play(void);
+void Speaker_Test_Service(void);
+
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -73,9 +82,7 @@ static void MPU_Config(void);
   * @brief  The application entry point.
   * @retval int
   */
-int main(void)
-{
-
+int main(void) {
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
@@ -105,30 +112,27 @@ int main(void)
   MX_SAI1_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-  for (uint32_t i = 0; i < TABLE_SIZE; i++) {
-    float phase = 2.0f * PI * TONE_FREQ * (float)i / (float)SAMPLE_RATE;
-    int16_t sample = (int16_t)(16383.0f * sinf(phase));
-    sineWaveBuf[2U * i] = sample;
-    sineWaveBuf[(2U * i) + 1U] = sample;
-  }
+  // for (uint32_t i = 0; i < TABLE_SIZE; i++) {
+  //   float phase = 2.0f * PI * TONE_FREQ * (float)i / (float)SAMPLE_RATE;
+  //   int16_t sample = (int16_t)(16383.0f * sinf(phase));
+  //   sineWaveBuf[2U * i] = sample;
+  //   sineWaveBuf[(2U * i) + 1U] = sample;
+  // }
 
-  if (HAL_SAI_Transmit_DMA(&hsai_BlockB1, (uint8_t *)sineWaveBuf,
-                           (uint16_t)(sizeof(sineWaveBuf) / sizeof(sineWaveBuf[0]))) != HAL_OK) {
-    Error_Handler();
-  }
   /* USER CODE END 2 */
 
   /* Initialize USER push-button, will be used to trigger an interrupt each time it's pressed.*/
   BSP_PB_Init(BUTTON_USER, BUTTON_MODE_EXTI);
 
   /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
-    while (1)
-    {
-    /* USER CODE END WHILE */
-
+    while (1) {
     /* USER CODE BEGIN 3 */
-      // Do nothing; DMA handles streaming the audio in the background!
+      if (audioStartRequested != 0U) {
+        audioStartRequested = 0U;
+        Speaker_Test_Play();
+      }
+
+      Speaker_Test_Service();
     }
 
   /* USER CODE END 3 */
@@ -194,7 +198,11 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void BSP_PB_Callback(Button_TypeDef Button) {
+  if (Button == BUTTON_USER) {
+    audioStartRequested = 1U;
+  }
+}
 /* USER CODE END 4 */
 
  /* MPU Configuration */
