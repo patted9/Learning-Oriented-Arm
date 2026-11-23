@@ -38,9 +38,9 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Core/Inc/dma.h ../Core/Inc/main.h ../Core/Inc/sai.h \
  ../Core/Inc/usart.h ../Core/Inc/gpio.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math_types.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math_memory.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_types.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_memory.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_types.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/none.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/utils.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/basic_math_functions.h \
@@ -60,7 +60,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/quaternion_math_functions.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/window_functions.h \
  C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_const_structs.h \
- C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_common_tables.h
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_common_tables.h \
+ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/fast_math_functions.h
 ../Core/Inc/main.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h:
 ../Core/Inc/stm32h7xx_hal_conf.h:
@@ -104,9 +105,9 @@ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Desig
 ../Core/Inc/usart.h:
 ../Core/Inc/gpio.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math_types.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/cmsis_compiler.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_math_memory.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_types.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_memory.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_math_types.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/none.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/utils.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/basic_math_functions.h:
@@ -126,4 +127,5 @@ C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Desig
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/quaternion_math_functions.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/window_functions.h:
 C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_const_structs.h:
-C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/arm_common_tables.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/arm_common_tables.h:
+C:/Users/deyon/OneDrive\ -\ McMaster\ University/4OI6\ AB\ -\ Engineering\ Design/Learning-Oriented-Arm/DSP/test/mic_test_h7/Drivers/CMSIS/Include/dsp/fast_math_functions.h:

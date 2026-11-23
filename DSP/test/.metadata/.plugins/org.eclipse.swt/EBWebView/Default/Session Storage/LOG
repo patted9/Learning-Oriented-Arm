@@ -1,2 +1,7 @@
+<<<<<<< HEAD
 2026/11/22-13:12:39.494 4994 Creating DB C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage since it was missing.
 2026/11/22-13:12:39.599 4994 Reusing MANIFEST C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage/MANIFEST-000001
+=======
+2026/11/21-23:15:26.653 2880 Creating DB C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage since it was missing.
+2026/11/21-23:15:26.693 2880 Reusing MANIFEST C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Session Storage/MANIFEST-000001
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

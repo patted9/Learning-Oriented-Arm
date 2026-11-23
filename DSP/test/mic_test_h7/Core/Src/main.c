@@ -51,8 +51,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-#define AUDIO_BUF_SIZE 2048 // Total buffer size (1024 samples per half-buffer)
-#define FFT_SIZE 1024 // Matches AUDIO_BUF_SIZE / 2
+#define FFT_SIZE 512 // Matches AUDIO_BUF_SIZE / 2
+#define AUDIO_BUF_SIZE (FFT_SIZE * 4)
 
 // CMSIS-DSP RFFT (Real FFT) instance
 arm_rfft_fast_instance_f32 fftInstance;
@@ -76,7 +76,7 @@ uint8_t syncFooter[2] = {0xCC, 0xDD};
 void SystemClock_Config(void);
 static void MPU_Config(void);
 /* USER CODE BEGIN PFP */
-
+void Speaker_Test_Play(void);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -143,18 +143,13 @@ int main(void)
 	  if (halfCpltFlag) {
 	      halfCpltFlag = 0;
 
-	      for (int i = 0; i < FFT_SIZE / 2; i++) {
+	      for (int i = 0; i < FFT_SIZE; i++) {
 	          // Read only Left Channel (even indices: 0, 2, 4...)
 	          int32_t sample24 = rxBuf[i * 2] >> 8;
 	          float raw_float = (float)sample24 / 8388608.0f;
 
-	          float hann = 0.5f * (1.0f - cosf(2.0f * PI * i / (FFT_SIZE / 2)));
+	          float hann = 0.5f * (1.0f - cosf(2.0f * PI * i / FFT_SIZE));
 	          fftInputBuf[i] = raw_float * hann;
-	      }
-
-	      // Fill remaining half with zeros (or run a 512-point FFT)
-	      for (int i = FFT_SIZE / 2; i < FFT_SIZE; i++) {
-	          fftInputBuf[i] = 0.0f;
 	      }
 
 	      arm_rfft_fast_f32(&fftInstance, fftInputBuf, fftOutputBuf, 0);
@@ -173,17 +168,13 @@ int main(void)
 	  if (fullCpltFlag) {
 	      fullCpltFlag = 0;
 
-	      for (int i = 0; i < FFT_SIZE / 2; i++) {
+	      for (int i = 0; i < FFT_SIZE; i++) {
 	          // Read only Left Channel from second half
-	          int32_t sample24 = rxBuf[FFT_SIZE + (i * 2)] >> 8;
+	          int32_t sample24 = rxBuf[1024 + (i * 2)] >> 8;
 	          float raw_float = (float)sample24 / 8388608.0f;
 
-	          float hann = 0.5f * (1.0f - cosf(2.0f * PI * i / (FFT_SIZE / 2)));
+	          float hann = 0.5f * (1.0f - cosf(2.0f * PI * i / FFT_SIZE));
 	          fftInputBuf[i] = raw_float * hann;
-	      }
-
-	      for (int i = FFT_SIZE / 2; i < FFT_SIZE; i++) {
-	          fftInputBuf[i] = 0.0f;
 	      }
 
 	      arm_rfft_fast_f32(&fftInstance, fftInputBuf, fftOutputBuf, 0);
@@ -262,6 +253,13 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+// This callback automatically fires whenever the blue user button (PC13) is pressed
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+    if (GPIO_Pin == GPIO_PIN_13) { // PC13 is the blue user button on Nucleo-H723ZG
+        Speaker_Test_Play();
+    }
+}
 
 // Called when the first half of rxBuf (0 to 1023) is ready
 void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai) {

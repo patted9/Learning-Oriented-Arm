@@ -1,3 +1,8 @@
+<<<<<<< HEAD
 2026/11/22-13:12:33.319 3de4 Reusing MANIFEST C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Sync Data\LevelDB/MANIFEST-000001
 2026/11/22-13:12:33.320 3de4 Recovering log #3
 2026/11/22-13:12:33.320 3de4 Reusing old log C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Sync Data\LevelDB/000003.log 
+=======
+2026/11/21-23:15:18.858 682c Creating DB C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Sync Data\LevelDB since it was missing.
+2026/11/21-23:15:19.060 682c Reusing MANIFEST C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Sync Data\LevelDB/MANIFEST-000001
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

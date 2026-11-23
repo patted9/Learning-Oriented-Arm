@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 2026-11-22 18:11:45.428: [INFO] CurrentProfilePath: C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
 2026-11-22 18:11:45.428: [INFO] Profiles total count: 1
 2026-11-22 18:11:45.428: [INFO] Profile: name=Profile 1 path=C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
@@ -17,3 +18,14 @@
 2026-11-22 18:12:33.323: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-11-22 18:12:33.323: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-11-22 18:12:39.476: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+=======
+2026-11-22 04:15:18.827: [INFO] CurrentProfilePath: C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-22 04:15:18.827: [INFO] Profiles total count: 1
+2026-11-22 04:15:18.827: [INFO] Profile: name=Profile 1 path=C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default lastActive=null
+2026-11-22 04:15:18.827: [INFO] LastUsedProfileDir: C:\Users\deyon\OneDrive - McMaster University\4OI6 AB - Engineering Design\Learning-Oriented-Arm\DSP\test\.metadata\.plugins\org.eclipse.swt\EBWebView\Default
+2026-11-22 04:15:18.827: [INFO] OnDoneLoading sync enabled: 0
+2026-11-22 04:15:18.827: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-11-22 04:15:18.827: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-11-22 04:15:18.827: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-11-22 04:15:26.699: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

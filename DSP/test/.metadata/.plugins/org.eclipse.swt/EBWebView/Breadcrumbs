@@ -12,6 +12,7 @@
 0:00:02 Tab1 StartNav3 #typed
 0:00:02 Tab1 FinishNav3
 0:00:02 Tab1 PageLoad
+<<<<<<< HEAD
 0:00:16 Tab1 StartNav4 #renderer-user #link
 0:00:16 Tab1 FinishNav4 ERR_ABORTED
 0:00:21 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
@@ -28,3 +29,6 @@
 0:00:01 Tab1 FinishNav2
 0:00:01 Tab1 PageLoad
 0:00:06 Microsoft.Shutdown.OnWindowClosing
+=======
+0:00:07 Microsoft.UnloadController.IsUnclosableApp_IsNotWebApp
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

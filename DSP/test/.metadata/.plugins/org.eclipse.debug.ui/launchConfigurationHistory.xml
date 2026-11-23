@@ -2,7 +2,11 @@
 <launchHistory>
     <launchGroup id="org.eclipse.debug.ui.launchGroup.debug">
         <mruHistory>
+<<<<<<< HEAD
             <launch memento="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;&#10;&lt;launchConfiguration local=&quot;false&quot; path=&quot;/mic_test_h7/mic_test_h7 Debug.launch&quot;/&gt;&#10;"/>
+=======
+            <launch memento="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;&#13;&#10;&lt;launchConfiguration local=&quot;false&quot; path=&quot;/speaker_test_h7/speaker_test_h7.launch&quot;/&gt;&#13;&#10;"/>
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263
         </mruHistory>
         <favorites/>
     </launchGroup>
@@ -16,7 +20,11 @@
     </launchGroup>
     <launchGroup id="org.eclipse.debug.ui.launchGroup.run">
         <mruHistory>
+<<<<<<< HEAD
             <launch memento="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;&#10;&lt;launchConfiguration local=&quot;false&quot; path=&quot;/mic_test_h7/mic_test_h7 Debug.launch&quot;/&gt;&#10;"/>
+=======
+            <launch memento="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;&#13;&#10;&lt;launchConfiguration local=&quot;false&quot; path=&quot;/speaker_test_h7/speaker_test_h7.launch&quot;/&gt;&#13;&#10;"/>
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263
         </mruHistory>
         <favorites/>
     </launchGroup>

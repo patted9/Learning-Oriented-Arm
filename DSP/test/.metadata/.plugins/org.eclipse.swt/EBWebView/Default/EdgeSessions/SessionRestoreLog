@@ -1,6 +1,12 @@
+<<<<<<< HEAD
 {"logTime": "1122/181145", "session": "START"}
 {"logTime": "1122/181145", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
 {"logTime": "1122/181206", "session": "END"}
 {"logTime": "1122/181233", "session": "START"}
 {"logTime": "1122/181233", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
 {"logTime": "1122/181239", "session": "END"}
+=======
+{"logTime": "1122/041518", "session": "START"}
+{"logTime": "1122/041518", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1122/041526", "session": "END"}
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 {"sts":[{"expiry":1795457554.618194,"host":"W4EFPlgLx81yrYCUCTl5qhXknzQMqolkLMzPoz0JjXg=","mode":"force-https","sts_include_subdomains":false,"sts_observed":1795371154.618201}],"version":2}
+=======
+{"sts":[{"expiry":1795407321.344398,"host":"W4EFPlgLx81yrYCUCTl5qhXknzQMqolkLMzPoz0JjXg=","mode":"force-https","sts_include_subdomains":false,"sts_observed":1795320921.344403}],"version":2}
+>>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263

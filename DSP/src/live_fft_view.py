@@ -6,14 +6,14 @@ import serial
 
 # --- Configuration Settings for STM32H7 ---
 SERIAL_PORT = "COM10"
-BAUD_RATE = 115200
-FFT_SIZE = 1024
-MAG_SIZE = FFT_SIZE // 2  # 512 bins
-SAMPLE_RATE = 44100
+BAUD_RATE = 2000000
+FFT_SIZE = 512
+MAG_SIZE = FFT_SIZE // 2  # 256 bins (since FFT_SIZE is 512, bins = 256)
+SAMPLE_RATE = 16000  # Match your 16 kHz audio rate
 
 HEADER = b"\xaa\xbb"
 FOOTER = b"\xcc\xdd"
-PAYLOAD_SIZE = MAG_SIZE * 4  # 512 * 4 = 2048 bytes
+PAYLOAD_SIZE = MAG_SIZE * 4  # 256 * 4 = 1024 bytes
 
 
 def run_live_fft():
