@@ -3,8 +3,8 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <math.h>
-#include "../include/dft.h"
 #include "../include/fft.h"
+#include "../include/mfcc.h"
 
 #define SAMPLE_RATE 16000
 #define FRAME_SIZE 512
@@ -131,6 +131,8 @@ int main() {
         
         // spectrum_output var get overwritten from signal input to spectrum output
         compute_fft(spectrum_output, FRAME_SIZE);
+        compute_mfcc(spectrum_output, FRAME_SIZE, SAMPLE_RATE);
+        
 
         for (int k = 0; k < FRAME_SIZE / 2; k++) {
             float magnitude = sqrtf(spectrum_output[k].real * spectrum_output[k].real + 
