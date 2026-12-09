@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <workingSetManager>
-<<<<<<< HEAD
-<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1795371104619_0" label="Window Working Set" name="Aggregate for window 1795320918136"/>
-=======
-<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1795320918136_0" label="Window Working Set" name="Aggregate for window 1795320918136"/>
->>>>>>> 3cce603f946416e22dbb9f0235c48d774bf23263
+<workingSet aggregate="true" factoryID="org.eclipse.ui.internal.WorkingSetFactory" id="1795640083521_0" label="Window Working Set" name="Aggregate for window 1795640083521"/>
 </workingSetManager>
