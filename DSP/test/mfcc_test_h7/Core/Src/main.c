@@ -27,15 +27,13 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include <math.h>
+#include <float.h>
 #include "dsp/arm_math.h"
 #include "dsp/arm_const_structs.h"
 #include "dtw.h"
-#include "audio_sample.h" // Include the header file containing the pre-computed MFCC sequences
+#include "confirmation_confirmation_dj_audio.h" // Include the header file containing the pre-computed MFCC sequences
 
-// Reference MFCC sequence for the phrase "LOA Release" (pre-computed)
-#include "loa_release_chehan_mfcc.h"
-#include "loa_release_dj_mfcc.h"
-#include "loa_release_niko_mfcc.h"
+#include "loa_release_mfcc.h" // Include the header file containing the pre-computed MFCC sequences for Chehan, DJ, and Niko
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -52,7 +50,7 @@
 // VAD (Voice Activity Detection) parameters
 #define VAD_CALIBRATION_FRAMES 30U
 #define VAD_END_SILENCE_FRAMES 10U
-#define VAD_START_NOISE_MULTIPLIER 3.0f
+#define VAD_START_NOISE_MULTIPLIER 2.0f
 #define VAD_END_NOISE_MULTIPLIER 2.0f
 #define VAD_MIN_START_RMS 0.0015f
 #define VAD_MIN_END_RMS 0.0010f
@@ -115,12 +113,11 @@ static uint16_t utteranceFrameCount = 0U;
 static uint8_t utteranceOverflow = 0U;
 static uint8_t loaLedOn = 0U; // Flag to indicate if the LOA LED is on
 
-volatile float dtwChehanScore = -1.0f;
-volatile float dtwDjScore = -1.0f;
-volatile float dtwNikoScore = -1.0f;
+volatile float dtwTemplateScores[LOA_RELEASE_MFCC_TEMPLATE_COUNT];
 volatile float dtwBestScore = -1.0f;
-volatile uint8_t dtwBestMatch = 0U; // 0: None, 1: Chehan, 2: DJ, 3: Niko
-volatile uint8_t dtwMatchFound = 0U; // Flag to indicate if a match was found
+volatile uint32_t dtwBestMatch = 0U; /* 0: none; otherwise 1-based template index */
+volatile uint32_t dtwInvalidTemplateCount = 0U;
+volatile uint8_t dtwMatchFound = 0U;
 
 volatile uint32_t vadCompleteCount = 0U; // Count of completed VAD detections
 volatile uint32_t dtwComparedUtterances = 0U; // Count of utterances compared using DTW
@@ -150,14 +147,14 @@ static void DTW_CompareUtterance(void);
 
 static void Speaker_StartNextChunk(void)
 {
-    uint32_t framesRemaining = (uint32_t)AUDIO_SAMPLE_COUNT - speakerNextFrame;
+    uint32_t framesRemaining = (uint32_t)CONFIRMATION_CONFIRMATION_DJ_SAMPLE_COUNT - speakerNextFrame;
     uint32_t framesToSend =
         (framesRemaining > SPEAKER_FRAMES_PER_CHUNK)
             ? SPEAKER_FRAMES_PER_CHUNK
             : framesRemaining;
 
     for (uint32_t i = 0U; i < framesToSend; ++i) {
-        int16_t sample = confirmation_audio_data[speakerNextFrame + i];
+        int16_t sample = confirmation_confirmation_dj_audio_data[speakerNextFrame + i];
         speakerTxBuffer[2U * i] = sample;
         speakerTxBuffer[(2U * i) + 1U] = sample;
     }
@@ -199,7 +196,7 @@ static void Speaker_Test_Service(void) {
 
     speakerChunkDone = 0U;
 
-    if (speakerNextFrame < AUDIO_SAMPLE_COUNT) {
+    if (speakerNextFrame < CONFIRMATION_CONFIRMATION_DJ_SAMPLE_COUNT) {
         Speaker_StartNextChunk();
         return;
     }
@@ -274,45 +271,55 @@ static void VAD_Update(float frameRms) {
 }
 
 static void DTW_CompareUtterance(void) {
+    dtwBestScore = -1.0f;
+    dtwBestMatch = 0U;
+    dtwMatchFound = 0U;
+    dtwInvalidTemplateCount = 0U;
+
+    for (uint32_t i = 0U; i < LOA_RELEASE_MFCC_TEMPLATE_COUNT; ++i) {
+        dtwTemplateScores[i] = -1.0f;
+    }
+
     if (utteranceFrameCount == 0U) {
-        return; // No frames to compare
+        return;
     }
 
-    float chehanDistance = 0.0f;
-    float djDistance = 0.0f;
-    float nikoDistance = 0.0f;
+    float bestDistance = FLT_MAX;
+    uint32_t bestTemplateIndex = 0U;
+    uint32_t validTemplateCount = 0U;
 
-    uint8_t chehanResult = DTW_Compute(utteranceFrames, utteranceFrameCount, loa_release_chehan_mfcc, LOA_RELEASE_CHEHAN_MFCC_FRAME_COUNT, &chehanDistance);
-    uint8_t djResult = DTW_Compute(utteranceFrames, utteranceFrameCount, loa_release_dj_mfcc, LOA_RELEASE_DJ_MFCC_FRAME_COUNT, &djDistance);
-    uint8_t nikoResult = DTW_Compute(utteranceFrames, utteranceFrameCount, loa_release_niko_mfcc, LOA_RELEASE_NIKO_MFCC_FRAME_COUNT, &nikoDistance);
+    for (uint32_t i = 0U; i < LOA_RELEASE_MFCC_TEMPLATE_COUNT; ++i) {
+        const loa_release_mfcc_template_t *template =
+            &loa_release_mfcc_templates[i];
+        float distance = 0.0f;
 
-    if (chehanResult == 0U || djResult == 0U || nikoResult == 0U) {
-        dtwBestScore = -1.0f;
-        dtwBestMatch = 0U;
-        dtwMatchFound = 0U;
-        return; // Error in DTW computation
+        if (DTW_Compute(
+                utteranceFrames,
+                utteranceFrameCount,
+                template->frames,
+                template->frame_count,
+                &distance) == 0) {
+            dtwInvalidTemplateCount++;
+            continue;
+        }
+
+        dtwTemplateScores[i] = distance;
+        validTemplateCount++;
+
+        if (distance < bestDistance) {
+            bestDistance = distance;
+            bestTemplateIndex = i;
+        }
     }
 
-    dtwChehanScore = chehanDistance;
-    dtwDjScore = djDistance;
-    dtwNikoScore = nikoDistance;
-
-    // Determine the best match
-    dtwBestScore = chehanDistance;
-    dtwBestMatch = 1U; // Chehan
-
-    if (djDistance < dtwBestScore) {
-        dtwBestScore = djDistance;
-        dtwBestMatch = 2U; // DJ
+    if (validTemplateCount == 0U) {
+        return;
     }
 
-    if (nikoDistance < dtwBestScore) {
-        dtwBestScore = nikoDistance;
-        dtwBestMatch = 3U; // Niko
-    }
+    dtwBestScore = bestDistance;
+    dtwBestMatch = bestTemplateIndex + 1U;
 
-    // Set match found flag based on a threshold (you can adjust this threshold)
-    const float MATCH_THRESHOLD = 11.5f; // Example threshold for a valid match
+    const float MATCH_THRESHOLD = 7.0f;
     dtwMatchFound = (dtwBestScore < MATCH_THRESHOLD) ? 1U : 0U;
 }
 
@@ -425,6 +432,14 @@ int main(void)
     Error_Handler();
   }
 
+  if (BSP_LED_Init(LED2) != 0) {
+      Error_Handler();
+  }
+
+  if (BSP_LED_Off(LED2) != 0) {
+      Error_Handler();
+  }
+
   if (BSP_LED_Init(LED3) != 0) {
       Error_Handler();
   }
@@ -481,7 +496,13 @@ int main(void)
         float frameRms = sqrtf(sumSquares / (float)FFT_SIZE);
 
 	      arm_rfft_fast_f32(&fftInstance, fftInputBuf, fftOutputBuf, 0);
-	      arm_cmplx_mag_f32(fftOutputBuf, magnitudeBuf, FFT_SIZE / 2);
+
+        magnitudeBuf[0] = 0.0f; /* DC is excluded from the reference MFCCs. */
+        for (uint32_t bin = 1U; bin < FFT_SIZE / 2U; ++bin) {
+            float real = fftOutputBuf[2U * bin];
+            float imag = fftOutputBuf[(2U * bin) + 1U];
+            magnitudeBuf[bin] = sqrtf(real * real + imag * imag);
+        }
 
 	      magnitudeBuf[0] = 0.0f; // Suppress DC
 
@@ -518,9 +539,13 @@ int main(void)
 	      float frameRms = sqrtf(sumSquares / (float)FFT_SIZE);
 
 	      arm_rfft_fast_f32(&fftInstance, fftInputBuf, fftOutputBuf, 0);
-	      arm_cmplx_mag_f32(fftOutputBuf, magnitudeBuf, FFT_SIZE / 2);
 
-	      magnitudeBuf[0] = 0.0f;
+            magnitudeBuf[0] = 0.0f; /* DC is excluded from the reference MFCCs. */
+            for (uint32_t bin = 1U; bin < FFT_SIZE / 2U; ++bin) {
+                float real = fftOutputBuf[2U * bin];
+                float imag = fftOutputBuf[(2U * bin) + 1U];
+                magnitudeBuf[bin] = sqrtf(real * real + imag * imag);
+            }
 
         if (MFCC_Compute(magnitudeBuf, mfccCoefficients) == 0) {
           Error_Handler();

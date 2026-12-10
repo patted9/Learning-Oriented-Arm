@@ -4,19 +4,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import serial
 
-# --- Configuration Settings for STM32H7 ---
-SERIAL_PORT = "COM3" # Change this to the correct port for your system
+# --- STM32H7 UART settings ---
+SERIAL_PORT = "COM3"  # Change this to the board's virtual COM port.
 BAUD_RATE = 115200
-FFT_SIZE = 512
-MAG_SIZE = FFT_SIZE // 2  # 256 bins (since FFT_SIZE is 512, bins = 256)
-SAMPLE_RATE = 15625  # Match your 16 kHz audio rate
+MFCC_COUNT = 13
 
 HEADER = b"\xaa\xbb"
 FOOTER = b"\xcc\xdd"
-PAYLOAD_SIZE = MAG_SIZE * 4  # 256 * 4 = 1024 bytes
+PAYLOAD_SIZE = MFCC_COUNT * 4  # 13 little-endian float32 coefficients
 
 
-def run_live_fft():
+def run_live_mfcc():
     try:
         ser = serial.Serial(SERIAL_PORT, BAUD_RATE, timeout=1.0)
         print(f"Connected to STM32H7 on {SERIAL_PORT} @ {BAUD_RATE} baud.")
@@ -24,11 +22,17 @@ def run_live_fft():
         print(f"Error opening serial port: {e}")
         sys.exit(1)
 
-    freqs = np.arange(MAG_SIZE) * SAMPLE_RATE / FFT_SIZE
+    coefficients = np.arange(MFCC_COUNT)
 
     plt.ion()
     fig, ax = plt.subplots(figsize=(10, 5))
-    (line,) = ax.plot(freqs, np.zeros(MAG_SIZE), color="cyan", linewidth=1.5)
+    (line,) = ax.plot(
+        coefficients,
+        np.zeros(MFCC_COUNT),
+        color="cyan",
+        marker="o",
+        linewidth=1.5,
+    )
 
     ax.set_facecolor("#121212")
     fig.patch.set_facecolor("#1e1e1e")
@@ -37,16 +41,18 @@ def run_live_fft():
     ax.yaxis.label.set_color("white")
     ax.title.set_color("white")
 
-    ax.set_title("Real-Time Audio Spectrum (STM32H723 + INMP441)", fontsize=14)
-    ax.set_xlabel("Frequency (Hz)")
-    ax.set_ylabel("Magnitude (dBFS)")
-    ax.set_xlim(0, SAMPLE_RATE / 2)
-    ax.set_ylim(-80, 20)  # Standard decibel scale range
+    ax.set_title("Live MFCC Coefficients (STM32H723 + INMP441)", fontsize=14)
+    ax.set_xlabel("Coefficient index")
+    ax.set_ylabel("MFCC value")
+    ax.set_xlim(0, MFCC_COUNT - 1)
+    ax.set_xticks(coefficients)
+    ax.set_ylim(-100, 100)
     ax.grid(True, color="#333333", linestyle="--")
 
     buffer = bytearray()
 
-    print("Streaming live FFT data... Press Ctrl+C to stop.")
+    print("Streaming live MFCC data... Press Ctrl+C to stop.")
+    frame_size = len(HEADER) + PAYLOAD_SIZE + len(FOOTER)
 
     try:
         while True:
@@ -54,41 +60,44 @@ def run_live_fft():
             if data:
                 buffer.extend(data)
 
-            while len(buffer) >= (len(HEADER) + PAYLOAD_SIZE + len(FOOTER)):
+            while True:
                 header_idx = buffer.find(HEADER)
-
                 if header_idx == -1:
-                    buffer.clear()
+                    # Preserve a possible first byte of a split header.
+                    keep = len(HEADER) - 1
+                    if len(buffer) > keep:
+                        del buffer[:-keep]
                     break
 
-                if len(buffer) < header_idx + len(HEADER) + PAYLOAD_SIZE + len(FOOTER):
+                if header_idx > 0:
+                    del buffer[:header_idx]
+
+                if len(buffer) < frame_size:
                     break
 
-                payload_start = header_idx + len(HEADER)
+                payload_start = len(HEADER)
                 payload_end = payload_start + PAYLOAD_SIZE
-                footer_start = payload_end
-                footer_end = footer_start + len(FOOTER)
+                footer_end = payload_end + len(FOOTER)
 
-                if buffer[footer_start:footer_end] == FOOTER:
+                if buffer[payload_end:footer_end] == FOOTER:
                     raw_payload = buffer[payload_start:payload_end]
-                    mag_data = np.array(
-                        struct.unpack(f"<{MAG_SIZE}f", raw_payload)
+                    mfcc_data = np.array(
+                        struct.unpack(f"<{MFCC_COUNT}f", raw_payload)
                     )
-
-                    # Convert magnitude to Decibels (dBFS)
-                    mag_db = 20 * np.log10(mag_data + 1e-6)
-                    line.set_ydata(mag_db)
-
+                    line.set_ydata(mfcc_data)
+                    fig.canvas.draw_idle()
                     fig.canvas.flush_events()
+                    plt.pause(0.001)
                     del buffer[:footer_end]
                 else:
-                    del buffer[: header_idx + 1]
+                    # Resynchronize after a corrupt or misaligned frame.
+                    del buffer[0]
 
     except KeyboardInterrupt:
-        print("\nStopping audio stream visualization.")
+        print("\nStopping MFCC visualization.")
     finally:
         ser.close()
 
 
 if __name__ == "__main__":
-    run_live_fft()
+    run_live_mfcc()
